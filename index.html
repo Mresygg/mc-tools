@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MC Tools Pro · Give Generator</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <section class="tool-panel" aria-labelledby="give-title">
+        <header class="panel-head">
+          <p class="eyebrow">Minecraft Command Toolkit</p>
+          <h1 id="give-title">Give Command Generator</h1>
+          <p class="subtitle">现代化桌面工具风格，快速生成精确的 <code>/give</code> 命令。</p>
+        </header>
+
+        <form id="give-form" class="give-form" novalidate>
+          <label>
+            目标玩家
+            <input id="target" name="target" type="text" value="@p" placeholder="@p" autocomplete="off" />
+          </label>
+
+          <label>
+            物品 ID
+            <input
+              id="item"
+              name="item"
+              type="text"
+              value="minecraft:diamond"
+              placeholder="minecraft:diamond"
+              autocomplete="off"
+              required
+            />
+          </label>
+
+          <div class="form-row">
+            <label>
+              数量
+              <input id="count" name="count" type="number" min="1" max="2304" step="1" value="1" required />
+            </label>
+
+            <label>
+              NBT 标签（可选）
+              <input
+                id="nbt"
+                name="nbt"
+                type="text"
+                placeholder="{Enchantments:[{id:\"minecraft:sharpness\",lvl:5s}]}"
+                autocomplete="off"
+              />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="generate-btn" type="submit">生成命令</button>
+            <button id="copy-btn" type="button" class="copy-btn">复制命令</button>
+          </div>
+        </form>
+
+        <section class="output-wrap" aria-live="polite" aria-label="命令输出">
+          <div class="output-head">Command Output</div>
+          <pre><code id="command-output">/give @p minecraft:diamond 1</code></pre>
+        </section>
+      </section>
+    </main>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
