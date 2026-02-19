@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>MC Tools Pro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="container topbar-inner">
+        <a class="brand" href="#">MC Tools Pro</a>
+        <nav class="nav-links" aria-label="主导航">
+          <a href="#give">Give</a>
+          <a href="#summon">Summon</a>
+          <a href="#effect">Effect</a>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <section class="hero">
+        <p class="eyebrow">Minecraft Command Platform</p>
+        <h1>现代化、高级感的命令生成工具</h1>
+        <p class="hero-copy">
+          以极简、专业的方式快速生成常用 Minecraft 指令。卡片化模块设计，清晰高效，便于后续扩展更多工具。
+        </p>
+      </section>
+
+      <section class="tool-grid" aria-label="命令生成工具模块">
+        <article class="tool-card" id="give">
+          <header class="tool-head">
+            <h2>Give Command Generator</h2>
+            <p>生成玩家获得物品命令</p>
+          </header>
+          <form class="tool-form" data-tool="give">
+            <label>
+              玩家名
+              <input type="text" name="target" placeholder="@p" value="@p" required />
+            </label>
+            <label>
+              物品 ID
+              <input type="text" name="item" placeholder="minecraft:diamond_sword" required />
+            </label>
+            <label>
+              数量
+              <input type="number" name="count" min="1" max="64" value="1" required />
+            </label>
+            <button type="submit">生成命令</button>
+          </form>
+          <div class="result-area" aria-live="polite">
+            <code>/give @p minecraft:diamond_sword 1</code>
+            <button class="ghost-btn" data-copy>复制</button>
+          </div>
+        </article>
+
+        <article class="tool-card" id="summon">
+          <header class="tool-head">
+            <h2>Summon Generator</h2>
+            <p>生成实体召唤命令</p>
+          </header>
+          <form class="tool-form" data-tool="summon">
+            <label>
+              实体 ID
+              <input type="text" name="entity" placeholder="minecraft:zombie" required />
+            </label>
+            <label>
+              坐标 (x y z)
+              <input type="text" name="coords" placeholder="~ ~ ~" value="~ ~ ~" required />
+            </label>
+            <label>
+              NBT（可选）
+              <input type="text" name="nbt" placeholder="{CustomName:'\"Boss\"'}" />
+            </label>
+            <button type="submit">生成命令</button>
+          </form>
+          <div class="result-area" aria-live="polite">
+            <code>/summon minecraft:zombie ~ ~ ~</code>
+            <button class="ghost-btn" data-copy>复制</button>
+          </div>
+        </article>
+
+        <article class="tool-card" id="effect">
+          <header class="tool-head">
+            <h2>Effect Generator</h2>
+            <p>生成状态效果命令</p>
+          </header>
+          <form class="tool-form" data-tool="effect">
+            <label>
+              玩家名
+              <input type="text" name="target" placeholder="@p" value="@p" required />
+            </label>
+            <label>
+              效果 ID
+              <input type="text" name="effect" placeholder="minecraft:speed" required />
+            </label>
+            <label>
+              持续时间（秒）
+              <input type="number" name="seconds" min="1" value="30" required />
+            </label>
+            <label>
+              等级
+              <input type="number" name="amplifier" min="0" value="1" required />
+            </label>
+            <button type="submit">生成命令</button>
+          </form>
+          <div class="result-area" aria-live="polite">
+            <code>/effect give @p minecraft:speed 30 1 true</code>
+            <button class="ghost-btn" data-copy>复制</button>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
